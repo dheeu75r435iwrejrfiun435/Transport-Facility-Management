@@ -1,0 +1,49 @@
+<div class="card">
+  <h2 class="card-title">🚗 Add a Ride</h2>
+
+  <form (ngSubmit)="onSubmit()" #rideForm="ngForm" class="form-container">
+    <div class="form-group">
+      <label>Employee ID:</label>
+      <input type="text" name="ownerId" [(ngModel)]="ride.ownerId" required />
+    </div>
+
+    <div class="form-group">
+      <label>Vehicle Type:</label>
+      <select name="vehicleType" [(ngModel)]="ride.vehicleType" required>
+        <option value="Bike">Bike</option>
+        <option value="Car">Car</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Vehicle No:</label>
+      <input type="text" name="vehicleNo" [(ngModel)]="ride.vehicleNo" required />
+    </div>
+
+    <div class="form-group">
+      <label>Vacant Seats:</label>
+      <input type="number" name="vacantSeats" [(ngModel)]="ride.vacantSeats" required min="1" />
+    </div>
+
+    <div class="form-group">
+      <label>Time:</label>
+      <input type="time" name="time" [(ngModel)]="ride.time" required />
+    </div>
+
+    <div class="form-group">
+      <label>Pick-up Point:</label>
+      <input type="text" name="pickUpPoint" [(ngModel)]="ride.pickUpPoint" required />
+    </div>
+
+    <div class="form-group">
+      <label>Destination:</label>
+      <input type="text" name="destination" [(ngModel)]="ride.destination" required />
+    </div>
+
+    <button type="submit" class="btn primary">➕ Add Ride</button>
+
+    @if (errorMessage) {
+      <div class="error">{{ errorMessage }}</div>
+    }
+  </form>
+</div>

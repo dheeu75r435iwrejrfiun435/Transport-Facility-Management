@@ -1,0 +1,22 @@
+<!-- <button class="back-btn" (click)="goBack()">⬅ Back</button> -->
+
+<div class="card">
+  <h2 class="card-title">📌 Book a Ride</h2>
+
+  <form (ngSubmit)="onBook()" #bookForm="ngForm" class="form-container">
+    <div class="form-group">
+      <label>Employee ID:</label>
+      <input type="text" name="empId" [(ngModel)]="empId" required />
+    </div>
+
+    <button type="submit" class="btn success">✅ Book Ride</button>
+  </form>
+
+  @if (successMsg) {
+    <div class="success">{{ successMsg }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="error">{{ errorMessage }}</div>
+  }
+</div>

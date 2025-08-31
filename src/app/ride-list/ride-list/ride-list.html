@@ -1,0 +1,63 @@
+<!-- <button class="back-btn" (click)="goBack()">⬅ Back</button> -->
+
+<div class="card">
+  <h2 class="card-title">🚌 Available Rides</h2>
+
+  <div class="filter-section">
+    <div class="form-group inline">
+      <label for="vehicleType">Vehicle Type:</label>
+      <select id="vehicleType" [(ngModel)]="filterType" (change)="onFilterTypeChange(filterType)">
+        <option value="">All</option>
+        <option value="Bike">Bike</option>
+        <option value="Car">Car</option>
+      </select>
+    </div>
+
+    <div class="form-group inline">
+      <label for="timeFilter">Time:</label>
+      <input type="time" id="timeFilter" [(ngModel)]="selectedTime" (change)="onTimeChange(selectedTime)" />
+    </div>
+  </div>
+
+  <ul class="ride-list">
+    @for (ride of filteredRides; track ride.id) {
+      <li class="ride-item">
+        <div class="ride-details">
+          <strong>{{ ride.vehicleType }}</strong> | {{ ride.vehicleNo }}
+          <br />
+          Seats: <b>{{ ride.vacantSeats }}</b> | Time: {{ ride.time }}
+          <br />
+          From: {{ ride.pickUpPoint }} → To: {{ ride.destination }}
+        </div>
+        <button class="btn secondary" (click)="selectRide(ride.id)">🚀 Select Ride</button>
+      </li>
+    }
+  </ul>
+
+  @if (!filteredRides.length) {
+    <div class="info">⚠️ No rides available matching the filter criteria.</div>
+  }
+
+  @if (selectedRideId) {
+    <div class="booking-section">
+      <h3>📖 Book Selected Ride</h3>
+      <form (ngSubmit)="bookSelectedRide()" class="form-container">
+        <div class="form-group">
+          <label for="empId">Employee ID:</label>
+          <input type="text" id="empId" [(ngModel)]="bookingEmpId" name="empId" required minlength="1" />
+        </div>
+
+        <button type="submit" class="btn success">✅ Confirm Booking</button>
+        <button type="button" class="btn danger" (click)="clearSelection()">❌ Cancel</button>
+      </form>
+
+      @if (bookingMessage) {
+        <div class="success">{{ bookingMessage }}</div>
+      }
+
+      @if (errorMessage) {
+        <div class="error">{{ errorMessage }}</div>
+      }
+    </div>
+  }
+</div>
